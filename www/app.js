@@ -1,5 +1,5 @@
 "use strict";
-/* رفيق السكري والضغط — Diabetes & BP Companion (offline, localStorage) */
+/* اتطمن (Ittammen) — Diabetes & BP companion (offline, localStorage, on-device accounts) */
 const I18N = {
 ar:{appName:"رفيق السكري والضغط",pinTitle:"أدخل الرقم السري",unlock:"فتح",pinWrong:"الرقم السري مش صحيح، حاول تاني",
 demoBanner:"دي بيانات تجريبية عشان تشوف شكل التطبيق.",clearDemo:"امسحها وابدأ بقياساتي",
@@ -254,6 +254,108 @@ reportGlucose:"شوگر پیمائشیں",reportBp:"بلڈ پریشر پیمائ
 pinSetOk:"PIN لاک لگ گیا",pinRemoved:"لاک ہٹ گیا",backupOk:"بیک اپ ڈاؤن لوڈ ہو گیا",restoreOk:"بیک اپ درآمد ہو گیا",restoreBad:"درست بیک اپ فائل نہیں",
 activeProfile:"موجودہ پروفائل",switchTo:"تبدیل کریں",demo:"ڈیمو",session:"دو پیمائشوں کا سیشن",hidden:"چھپا ہوا"}
 };
+
+/* ---- اتطمن: name + accounts/notifications strings (all 6 languages) ---- */
+const EXTRA_I18N = {
+ar:{appName:"اتطمن",authWelcome:"أهلًا بيك. سجّل بحسابك عشان قياساتك تبقى ليك لوحدك، أو كمّل كضيف.",
+signIn:"تسجيل الدخول",createAccount:"حساب جديد",yourName:"اسمك",email:"البريد الإلكتروني (Gmail)",password:"كلمة السر",
+continueGuest:"المتابعة كضيف",account:"الحساب",logout:"تسجيل الخروج / تبديل الحساب",guest:"ضيف",
+authNote:"الحساب ده بيتحفظ على تليفونك بس، وبيفصل بيانات كل شخص عن التاني. تسجيل الدخول الحقيقي بحساب Google هييجي في خطوة جاية.",
+authBadEmail:"اكتب بريد إلكتروني صحيح",authShortPass:"كلمة السر لازم تكون 6 حروف على الأقل",authNameRequired:"اكتب اسمك",
+authExists:"في حساب مسجل بالبريد ده، سجّل دخول بدل كده",authNoAccount:"مفيش حساب بالبريد ده، اعمل حساب جديد",
+authWrongPass:"كلمة السر مش صحيحة",welcomeBack:(n)=>`أهلًا بيك يا ${n}`,accountCreated:"اتعمل حسابك، أهلًا بيك في اتطمن",
+loggedInAs:(n,e)=>`مسجل دخول: ${n} (${e})`,guestLine:"انت بتستخدم التطبيق كضيف. اعمل حساب عشان بياناتك تبقى منفصلة ومحفوظة باسمك.",
+notifications:"الإشعارات",enableNotif:"تفعيل الإشعارات",testNotif:"إشعار تجريبي",exactAlarm:"السماح بالتنبيه في المعاد بالظبط",
+notifExplain:"عشان تذكير الدواء يوصلك في معاده بالظبط حتى والتطبيق مقفول، فعّل الإشعارات ووافق على إذن التنبيهات. أندرويد 13 وأحدث بيطلب الإذن ده منك.",
+notifOn:"الإشعارات مفعّلة، والتذكيرات هتوصلك في معادها.",notifOff:"الإشعارات مش مفعّلة لسه، فعّلها عشان ما يفوتكش معاد دواء.",
+notifDenied:"الإشعارات مرفوضة من إعدادات التليفون. افتح إعدادات التطبيق واسمح بالإشعارات.",
+notifTestTitle:"اتطمن — إشعار تجريبي",notifTestBody:"تمام، الإشعارات شغالة وهتوصلك في معادها.",
+medReminderTitle:"معاد الدواء",medReminderBody:(n,d)=>`خد ${n}${d?" — "+d:""} دلوقتي. صحتك بالدنيا.`,
+notifScheduled:"اتظبطت تذكيرات أدويتك في مواعيدها",exactAlarmNote:"عشان التنبيه ييجي في الدقيقة بالظبط، اسمح بـ«المنبهات والتذكيرات» للتطبيق من الإعدادات.",
+pushNote:"تذكيرات الدواء بتوصل كإشعارات في معادها حتى والتطبيق مقفول، بعد تفعيل الإشعارات من فوق. أوقات الهدوء مش بتلغي تذكير الدواء."},
+en:{appName:"Ittammen — Rest Assured",authWelcome:"Welcome. Sign in so your readings are yours alone, or continue as a guest.",
+signIn:"Sign in",createAccount:"Create account",yourName:"Your name",email:"Email (Gmail)",password:"Password",
+continueGuest:"Continue as guest",account:"Account",logout:"Log out / switch account",guest:"Guest",
+authNote:"This account is stored only on your phone and keeps each person's data separate. Real Sign in with Google is coming in a later step.",
+authBadEmail:"Enter a valid email address",authShortPass:"Password must be at least 6 characters",authNameRequired:"Enter your name",
+authExists:"An account with this email exists — sign in instead",authNoAccount:"No account with this email — create one",
+authWrongPass:"Wrong password",welcomeBack:(n)=>`Welcome back, ${n}`,accountCreated:"Account created — welcome to Ittammen",
+loggedInAs:(n,e)=>`Signed in: ${n} (${e})`,guestLine:"You are using the app as a guest. Create an account so your data stays separate under your name.",
+notifications:"Notifications",enableNotif:"Enable notifications",testNotif:"Test notification",exactAlarm:"Allow exact-time alarms",
+notifExplain:"So medication reminders arrive exactly on time even when the app is closed, enable notifications and allow the permission. Android 13+ asks for this permission.",
+notifOn:"Notifications are on — reminders will arrive on time.",notifOff:"Notifications are not enabled yet — turn them on so you never miss a dose.",
+notifDenied:"Notifications are blocked in phone settings. Open the app settings and allow notifications.",
+notifTestTitle:"Ittammen — test notification",notifTestBody:"Great, notifications work and will arrive on time.",
+medReminderTitle:"Medication time",medReminderBody:(n,d)=>`Take ${n}${d?" — "+d:""} now. Take care.`,
+notifScheduled:"Your medication reminders are scheduled",exactAlarmNote:"For minute-exact alerts, allow “Alarms & reminders” for the app in Settings.",
+pushNote:"Medication reminders arrive as notifications on time, even when the app is closed, once notifications are enabled above. Quiet hours never cancel a medication reminder."},
+fr:{appName:"Ittammen — Rassurez-vous",authWelcome:"Bienvenue. Connectez-vous pour que vos mesures restent les vôtres, ou continuez en invité.",
+signIn:"Se connecter",createAccount:"Créer un compte",yourName:"Votre nom",email:"E-mail (Gmail)",password:"Mot de passe",
+continueGuest:"Continuer en invité",account:"Compte",logout:"Se déconnecter / changer de compte",guest:"Invité",
+authNote:"Ce compte est stocké uniquement sur votre téléphone et sépare les données de chacun. La vraie connexion Google arrivera plus tard.",
+authBadEmail:"Entrez un e-mail valide",authShortPass:"Le mot de passe doit faire au moins 6 caractères",authNameRequired:"Entrez votre nom",
+authExists:"Un compte existe déjà avec cet e-mail — connectez-vous",authNoAccount:"Aucun compte avec cet e-mail — créez-en un",
+authWrongPass:"Mot de passe incorrect",welcomeBack:(n)=>`Bon retour, ${n}`,accountCreated:"Compte créé — bienvenue sur Ittammen",
+loggedInAs:(n,e)=>`Connecté : ${n} (${e})`,guestLine:"Vous utilisez l'application en invité. Créez un compte pour garder vos données séparées.",
+notifications:"Notifications",enableNotif:"Activer les notifications",testNotif:"Notification de test",exactAlarm:"Autoriser les alarmes exactes",
+notifExplain:"Pour recevoir les rappels de médicaments à l'heure exacte même application fermée, activez les notifications. Android 13+ demande cette autorisation.",
+notifOn:"Notifications activées — les rappels arriveront à l'heure.",notifOff:"Notifications pas encore activées — activez-les pour ne manquer aucune dose.",
+notifDenied:"Notifications bloquées dans les réglages du téléphone. Autorisez-les dans les réglages de l'application.",
+notifTestTitle:"Ittammen — test",notifTestBody:"Parfait, les notifications fonctionnent.",
+medReminderTitle:"Heure du médicament",medReminderBody:(n,d)=>`Prenez ${n}${d?" — "+d:""} maintenant. Prenez soin de vous.`,
+notifScheduled:"Vos rappels de médicaments sont programmés",exactAlarmNote:"Pour des alertes à la minute près, autorisez « Alarmes et rappels » dans les Réglages.",
+pushNote:"Les rappels arrivent en notification à l'heure, même application fermée, une fois les notifications activées. Les heures de silence n'annulent jamais un rappel."},
+es:{appName:"Ittammen — Tranquilo",authWelcome:"Bienvenido. Inicia sesión para que tus mediciones sean solo tuyas, o continúa como invitado.",
+signIn:"Iniciar sesión",createAccount:"Crear cuenta",yourName:"Tu nombre",email:"Correo (Gmail)",password:"Contraseña",
+continueGuest:"Continuar como invitado",account:"Cuenta",logout:"Cerrar sesión / cambiar de cuenta",guest:"Invitado",
+authNote:"Esta cuenta se guarda solo en tu teléfono y separa los datos de cada persona. El inicio real con Google llegará después.",
+authBadEmail:"Ingresa un correo válido",authShortPass:"La contraseña debe tener al menos 6 caracteres",authNameRequired:"Ingresa tu nombre",
+authExists:"Ya hay una cuenta con este correo — inicia sesión",authNoAccount:"No hay cuenta con este correo — crea una",
+authWrongPass:"Contraseña incorrecta",welcomeBack:(n)=>`Hola de nuevo, ${n}`,accountCreated:"Cuenta creada — bienvenido a Ittammen",
+loggedInAs:(n,e)=>`Sesión: ${n} (${e})`,guestLine:"Usas la app como invitado. Crea una cuenta para mantener tus datos separados.",
+notifications:"Notificaciones",enableNotif:"Activar notificaciones",testNotif:"Notificación de prueba",exactAlarm:"Permitir alarmas exactas",
+notifExplain:"Para que los recordatorios lleguen a la hora exacta incluso con la app cerrada, activa las notificaciones. Android 13+ pide este permiso.",
+notifOn:"Notificaciones activadas — los recordatorios llegarán a tiempo.",notifOff:"Notificaciones aún no activadas — actívalas para no perder ninguna dosis.",
+notifDenied:"Notificaciones bloqueadas en ajustes del teléfono. Permítelas en los ajustes de la app.",
+notifTestTitle:"Ittammen — prueba",notifTestBody:"Perfecto, las notificaciones funcionan.",
+medReminderTitle:"Hora del medicamento",medReminderBody:(n,d)=>`Toma ${n}${d?" — "+d:""} ahora. Cuídate.`,
+notifScheduled:"Tus recordatorios están programados",exactAlarmNote:"Para alertas al minuto exacto, permite «Alarmas y recordatorios» en Ajustes.",
+pushNote:"Los recordatorios llegan como notificación a tiempo, incluso con la app cerrada, al activar las notificaciones. Las horas de silencio nunca cancelan un recordatorio."},
+tr:{appName:"Ittammen — İçiniz Rahat Olsun",authWelcome:"Hoş geldiniz. Ölçümleriniz size özel olsun diye giriş yapın veya misafir olarak devam edin.",
+signIn:"Giriş yap",createAccount:"Hesap oluştur",yourName:"Adınız",email:"E-posta (Gmail)",password:"Şifre",
+continueGuest:"Misafir olarak devam et",account:"Hesap",logout:"Çıkış yap / hesap değiştir",guest:"Misafir",
+authNote:"Bu hesap yalnızca telefonunuzda saklanır ve herkesin verisini ayırır. Gerçek Google ile giriş daha sonra gelecek.",
+authBadEmail:"Geçerli bir e-posta girin",authShortPass:"Şifre en az 6 karakter olmalı",authNameRequired:"Adınızı girin",
+authExists:"Bu e-postayla hesap var — giriş yapın",authNoAccount:"Bu e-postayla hesap yok — oluşturun",
+authWrongPass:"Yanlış şifre",welcomeBack:(n)=>`Tekrar hoş geldiniz, ${n}`,accountCreated:"Hesap oluşturuldu — Ittammen'e hoş geldiniz",
+loggedInAs:(n,e)=>`Giriş: ${n} (${e})`,guestLine:"Uygulamayı misafir olarak kullanıyorsunuz. Verileriniz ayrı kalsın diye hesap oluşturun.",
+notifications:"Bildirimler",enableNotif:"Bildirimleri etkinleştir",testNotif:"Test bildirimi",exactAlarm:"Tam zamanlı alarmlara izin ver",
+notifExplain:"İlaç hatırlatmaları uygulama kapalıyken bile tam zamanında gelsin diye bildirimleri etkinleştirin. Android 13+ bu izni ister.",
+notifOn:"Bildirimler açık — hatırlatmalar zamanında gelecek.",notifOff:"Bildirimler henüz etkin değil — doz kaçırmamak için açın.",
+notifDenied:"Bildirimler telefon ayarlarında engelli. Uygulama ayarlarından izin verin.",
+notifTestTitle:"Ittammen — test bildirimi",notifTestBody:"Harika, bildirimler çalışıyor.",
+medReminderTitle:"İlaç zamanı",medReminderBody:(n,d)=>`${n}${d?" — "+d:""} şimdi alın. Kendinize iyi bakın.`,
+notifScheduled:"İlaç hatırlatmalarınız ayarlandı",exactAlarmNote:"Dakikası dakikasına uyarı için Ayarlar'da «Alarmlar ve hatırlatmalar»a izin verin.",
+pushNote:"Bildirimler etkinleştirildiğinde hatırlatmalar uygulama kapalıyken bile zamanında gelir. Sessiz saatler ilaç hatırlatmasını asla iptal etmez."},
+ur:{appName:"اتطمن — مطمئن رہیں",authWelcome:"خوش آمدید۔ سائن ان کریں تاکہ آپ کی پیمائشیں صرف آپ کی رہیں، یا مہمان کے طور پر جاری رکھیں۔",
+signIn:"سائن ان",createAccount:"اکاؤنٹ بنائیں",yourName:"آپ کا نام",email:"ای میل (Gmail)",password:"پاس ورڈ",
+continueGuest:"مہمان کے طور پر جاری رکھیں",account:"اکاؤنٹ",logout:"لاگ آؤٹ / اکاؤنٹ بدلیں",guest:"مہمان",
+authNote:"یہ اکاؤنٹ صرف آپ کے فون پر محفوظ ہوتا ہے اور ہر شخص کا ڈیٹا الگ رکھتا ہے۔ اصل Google سائن ان بعد میں آئے گا۔",
+authBadEmail:"درست ای میل درج کریں",authShortPass:"پاس ورڈ کم از کم 6 حروف کا ہو",authNameRequired:"اپنا نام درج کریں",
+authExists:"اس ای میل سے اکاؤنٹ موجود ہے — سائن ان کریں",authNoAccount:"اس ای میل سے کوئی اکاؤنٹ نہیں — بنائیں",
+authWrongPass:"غلط پاس ورڈ",welcomeBack:(n)=>`دوبارہ خوش آمدید، ${n}`,accountCreated:"اکاؤنٹ بن گیا — اتطمن میں خوش آمدید",
+loggedInAs:(n,e)=>`سائن ان: ${n} (${e})`,guestLine:"آپ مہمان کے طور پر ایپ استعمال کر رہے ہیں۔ ڈیٹا الگ رکھنے کے لیے اکاؤنٹ بنائیں۔",
+notifications:"نوٹیفکیشنز",enableNotif:"نوٹیفکیشنز فعال کریں",testNotif:"ٹیسٹ نوٹیفکیشن",exactAlarm:"عین وقت کے الارم کی اجازت دیں",
+notifExplain:"تاکہ دوائی کی یاد دہانی ایپ بند ہونے پر بھی عین وقت پر آئے، نوٹیفکیشنز فعال کریں۔ Android 13+ یہ اجازت مانگتا ہے۔",
+notifOn:"نوٹیفکیشنز آن ہیں — یاد دہانیاں وقت پر آئیں گی۔",notifOff:"نوٹیفکیشنز ابھی فعال نہیں — خوراک نہ چھوٹے اس لیے آن کریں۔",
+notifDenied:"فون سیٹنگز میں نوٹیفکیشنز بند ہیں۔ ایپ سیٹنگز میں اجازت دیں۔",
+notifTestTitle:"اتطمن — ٹیسٹ نوٹیفکیشن",notifTestBody:"بہترین، نوٹیفکیشنز کام کر رہی ہیں۔",
+medReminderTitle:"دوائی کا وقت",medReminderBody:(n,d)=>`${n}${d?" — "+d:""} ابھی لیں۔ اپنا خیال رکھیں۔`,
+notifScheduled:"آپ کی دوائیوں کی یاد دہانیاں مقرر ہو گئیں",exactAlarmNote:"منٹ کے حساب سے الرٹ کے لیے سیٹنگز میں «الارم اور یاد دہانیاں» کی اجازت دیں۔",
+pushNote:"نوٹیفکیشنز فعال ہونے پر یاد دہانیاں ایپ بند ہونے پر بھی وقت پر آتی ہیں۔ خاموش اوقات دوائی کی یاد دہانی کبھی منسوخ نہیں کرتے۔"}
+};
+for (const k of Object.keys(EXTRA_I18N)) Object.assign(I18N[k], EXTRA_I18N[k]);
+
 const RTL = ["ar","ur"];
 
 const $ = (s) => document.querySelector(s);
@@ -279,16 +381,68 @@ function seedData() {
           {id:uid()+"m2",name:"Amlodipine 5mg",dose:"1",times:["08:00"],stock:6,demo:true}],
     checks:{}, habits:{}, demo:true };
 }
-function defaultState() {
+function defaultState(profileName = "Mohamed", demo = true) {
   const pid = uid();
+  const data = demo ? seedData() : { glucose:[], bp:[], meds:[], checks:{}, habits:{}, demo:false };
   return { lang:"ar", largeFont:false, unit:"mg", hide:false, pin:"", quietFrom:"23:00", quietTo:"07:00",
-    activeProfile:pid, profiles:[{id:pid,name:"Mohamed"}], data:{ [pid]: seedData() } };
+    activeProfile:pid, profiles:[{id:pid,name:profileName}], data:{ [pid]: data } };
 }
-let state;
-try { state = JSON.parse(localStorage.getItem("dbp_v1")) || defaultState(); }
-catch { state = defaultState(); }
-if (!state.data[state.activeProfile]) state = defaultState();
-const save = () => localStorage.setItem("dbp_v1", JSON.stringify(state));
+
+/* ---- On-device accounts (email + password, or guest) ----
+   Accounts live only in this phone's localStorage. Passwords are stored as a
+   salted SHA-256 hash, never in plain text and never sent anywhere.
+   Real "Sign in with Google" needs a Google Cloud OAuth client — future step.
+   Each account's app data is partitioned under its own storage key. */
+const ACCOUNTS_KEY = "ittammen_accounts_v1";
+const SESSION_KEY = "ittammen_session_v1";
+const stateKeyFor = (accountId) => "ittammen_state_" + (accountId || "guest");
+function loadAccounts() {
+  try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || []; } catch { return []; }
+}
+function saveAccounts(list) { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list)); }
+function currentSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
+}
+function setSession(s) {
+  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  else localStorage.removeItem(SESSION_KEY);
+}
+let session = currentSession(); // {accountId} | {guest:true} | null
+function currentAccount() {
+  if (!session || session.guest) return null;
+  return loadAccounts().find(a => a.id === session.accountId) || null;
+}
+async function hashPassword(password, salt) {
+  const text = salt + ":" + password;
+  if (crypto?.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57; // fallback (non-secure contexts)
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+}
+function loadStateFor(accountId, profileName, demo) {
+  try {
+    const raw = localStorage.getItem(stateKeyFor(accountId));
+    if (raw) { const s = JSON.parse(raw); if (s.data && s.data[s.activeProfile]) return s; }
+  } catch {}
+  // Migrate pre-account data (dbp_v1) into the guest partition, once.
+  if (!accountId) {
+    try {
+      const legacy = localStorage.getItem("dbp_v1");
+      if (legacy) { const s = JSON.parse(legacy);
+        if (s.data && s.data[s.activeProfile]) return s; }
+    } catch {}
+  }
+  return defaultState(profileName, demo);
+}
+let state = loadStateFor(session && !session.guest ? session.accountId : null);
+const save = () => localStorage.setItem(
+  stateKeyFor(session && !session.guest ? session.accountId : null), JSON.stringify(state));
 const D = () => state.data[state.activeProfile];
 const t = () => I18N[state.lang] || I18N.ar;
 let reportDaysSel = 30, gContextSel = "fasting", gTagSel = "", editingId = null, lowTimerInt = null;
@@ -384,7 +538,8 @@ function renderTodayMeds() {
     if (btn.dataset.dose === "taken") { if (d2.checks[key] !== "taken" && med && med.stock > 0) med.stock--; d2.checks[key] = "taken"; }
     else if (btn.dataset.dose === "skip") d2.checks[key] = "skipped";
     else { const dt = new Date(Date.now()+15*60000);
-      d2.checks[key] = "snooze:" + dt.toTimeString().slice(0,5); }
+      d2.checks[key] = "snooze:" + dt.toTimeString().slice(0,5);
+      if (med) scheduleSnoozeReminder(med, 15); }
     save(); renderHome(); renderMeds();
   });
 }
@@ -418,8 +573,14 @@ function renderTrends() {
        <div class="meta">${fmtDate(x.ts)}${x.pulse?" · ♥ "+x.pulse:""} ${x.session?"· "+L.session:""} ${x.demo?"· "+L.demo:""}</div></div>
        <div class="row"><button class="icon-btn" data-del-b="${x.id}">${L.del}</button></div></div>`
   ).join("") : `<p class="hint">${L.noData}</p>`;
-  $$("#history [data-del-g]").forEach(bn=>bn.onclick=()=>{ D().glucose=D().glucose.filter(x=>x.id!==bn.dataset.delG); save(); renderAll(); toast(L.deleted); });
-  $$("#history [data-del-b]").forEach(bn=>bn.onclick=()=>{ D().bp=D().bp.filter(x=>x.id!==bn.dataset.delB); save(); renderAll(); toast(L.deleted); });
+  $$("#history [data-del-g]").forEach(bn=>bn.onclick=()=>{ D().glucose=D().glucose.filter(x=>x.id!==bn.dataset.delG); $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.deleted); });
+  $$("#history [data-del-b]").forEach(bn=>bn.onclick=()=>{ D().bp=D().bp.filter(x=>x.id!==bn.dataset.delB); $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.deleted); });
   $$("#history [data-edit-g]").forEach(bn=>bn.onclick=()=>{
     const rec = D().glucose.find(x=>x.id===bn.dataset.editG); if(!rec) return;
     editingId = rec.id; switchTab("log"); showLogType("glucose");
@@ -435,7 +596,10 @@ function renderMeds() {
      ${m.stock!==null&&m.stock!==undefined&&m.stock<=7?`<div class="meta" style="color:var(--amber)">${L.lowStock}</div>`:""}</div>
      <button class="icon-btn" data-del-med="${m.id}">${L.del}</button></div>`).join("")
     : `<p class="hint">${L.noMeds}</p>`;
-  $$("#medList [data-del-med]").forEach(bn=>bn.onclick=()=>{ D().meds=D().meds.filter(m=>m.id!==bn.dataset.delMed); save(); renderAll(); toast(L.deleted); });
+  $$("#medList [data-del-med]").forEach(bn=>bn.onclick=()=>{ D().meds=D().meds.filter(m=>m.id!==bn.dataset.delMed); $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.deleted); scheduleReminders(); });
 }
 function renderMore() {
   const L = t(), d = D(), h = d.habits[todayKey()] || {water:0,steps:"",weight:""};
@@ -452,7 +616,13 @@ function renderMore() {
     `<div class="list-item"><strong>${p.name}</strong>${p.id===state.activeProfile
       ? `<span class="badge ok">${L.activeProfile}</span>`
       : `<button class="btn chip" data-switch="${p.id}">${L.switchTo}</button>`}</div>`).join("");
-  $$("#profileList [data-switch]").forEach(bn=>bn.onclick=()=>{ state.activeProfile=bn.dataset.switch; save(); renderAll(); });
+  $$("#profileList [data-switch]").forEach(bn=>bn.onclick=()=>{ state.activeProfile=bn.dataset.switch; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); });
+  const acc = currentAccount();
+  $("#accountLine").textContent = acc ? L.loggedInAs(acc.name, acc.email) : L.guestLine;
+  renderNotifStatus();
   updateWaLink();
 }
 function buildReport() {
@@ -480,6 +650,8 @@ function download(name, content, type) {
 }
 function renderAll() { applyI18n(); renderHome(); renderTrends(); renderMeds(); renderMore(); }
 function switchTab(name) {
+  $("#topbar").classList.toggle("hidden", name !== "home");
+  document.body.classList.toggle("no-topbar", name !== "home");
   $$(".tab").forEach(s=>s.classList.toggle("active", s.id==="tab-"+name));
   $$(".bottomnav button").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
   window.scrollTo({top:0});
@@ -499,14 +671,101 @@ function showLowGuidance(valueMg) {
   $("#lowModal").classList.remove("hidden");
 }
 
+
+/* ---- Notifications: medication reminders exactly on time ----
+   Native: @capacitor/local-notifications (daily repeating, allowWhileIdle).
+   Web fallback: Notification API + timers while the page is open. */
+const LN = () => window.Capacitor?.Plugins?.LocalNotifications || null;
+const isNative = () => !!(window.Capacitor?.isNativePlatform?.());
+let webTimers = [];
+function notifId(str) { let h = 0; for (let i=0;i<str.length;i++) h = (Math.imul(h,31) + str.charCodeAt(i)) | 0;
+  return Math.abs(h % 2000000000) + 1; }
+async function notifPermission() {
+  const ln = LN();
+  if (ln) { try { return (await ln.checkPermissions()).display; } catch { return "prompt"; } }
+  return ("Notification" in window) ? Notification.permission : "denied";
+}
+async function requestNotifPermission() {
+  const ln = LN();
+  if (ln) { try { return (await ln.requestPermissions()).display; } catch { return "denied"; } }
+  if ("Notification" in window) return Notification.requestPermission();
+  return "denied";
+}
+async function cancelAllReminders() {
+  webTimers.forEach(clearTimeout); webTimers = [];
+  const ln = LN();
+  if (ln) { try { const pend = await ln.getPending();
+    if (pend.notifications.length) await ln.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) });
+  } catch {} }
+}
+async function scheduleReminders() {
+  await cancelAllReminders();
+  if (!session) return;
+  if ((await notifPermission()) !== "granted") { renderNotifStatus(); return; }
+  const L = t(), d = D(), accountKey = session.guest ? "guest" : session.accountId;
+  const ln = LN(); const list = [];
+  for (const med of d.meds) for (const time of (med.times?.length ? med.times : ["08:00"])) {
+    const [hour, minute] = time.split(":").map(Number);
+    if (!Number.isFinite(hour) || !Number.isFinite(minute)) continue;
+    const title = L.medReminderTitle, body = L.medReminderBody(med.name, med.dose || "");
+    if (ln) list.push({ id: notifId(`${accountKey}|${med.id}|${time}`), title, body,
+      schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: true },
+      extra: { medId: med.id, time } });
+    else { // web: timer for the next occurrence while the page stays open
+      const next = new Date(); next.setHours(hour, minute, 0, 0);
+      if (next <= new Date()) next.setDate(next.getDate() + 1);
+      webTimers.push(setTimeout(() => { try { new Notification(title, { body }); } catch {} scheduleReminders(); },
+        next - Date.now()));
+    }
+  }
+  if (ln && list.length) { try { await ln.schedule({ notifications: list }); } catch {} }
+  renderNotifStatus();
+}
+async function scheduleSnoozeReminder(med, minutes = 15) {
+  if ((await notifPermission()) !== "granted") return;
+  const L = t(), at = new Date(Date.now() + minutes * 60000), ln = LN();
+  const title = L.medReminderTitle, body = L.medReminderBody(med.name, med.dose || "");
+  if (ln) { try { await ln.schedule({ notifications: [{ id: notifId("snooze|" + med.id + "|" + at.getTime()),
+    title, body, schedule: { at, allowWhileIdle: true } }] }); } catch {} }
+  else webTimers.push(setTimeout(() => { try { new Notification(title, { body }); } catch {} }, minutes * 60000));
+}
+async function renderNotifStatus() {
+  const el = $("#notifStatus"); if (!el) return;
+  const perm = await notifPermission(), L = t();
+  el.textContent = perm === "granted" ? L.notifOn : perm === "denied" ? L.notifDenied : L.notifOff;
+  const ln = LN(), btn = $("#exactAlarmBtn");
+  if (ln?.checkExactNotificationSetting && btn) {
+    try { const s = await ln.checkExactNotificationSetting();
+      btn.classList.toggle("hidden", s.exact_alarm === "granted");
+      if (s.exact_alarm !== "granted") el.textContent += " " + L.exactAlarmNote;
+    } catch {}
+  }
+}
+async function sendTestNotification() {
+  const perm = await requestNotifPermission();
+  if (perm !== "granted") { renderNotifStatus(); toast(t().notifDenied); return; }
+  const L = t(), ln = LN();
+  if (ln) { try { await ln.schedule({ notifications: [{ id: notifId("test|" + Date.now()),
+    title: L.notifTestTitle, body: L.notifTestBody,
+    schedule: { at: new Date(Date.now() + 2000), allowWhileIdle: true } }] }); } catch {} }
+  else { try { new Notification(L.notifTestTitle, { body: L.notifTestBody }); } catch {} }
+  toast(L.notifTestBody); scheduleReminders();
+}
+
 /* events */
 $$(".bottomnav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $$("[data-goto]").forEach(b=>b.onclick=()=>{ switchTab(b.dataset.goto); showLogType(b.dataset.logtype); });
 $("#segGlucose").onclick=()=>showLogType("glucose");
 $("#segBp").onclick=()=>showLogType("bp");
-$("#langSelect").onchange=(e)=>{ state.lang=e.target.value; save(); renderAll(); };
+$("#langSelect").onchange=(e)=>{ state.lang=e.target.value; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); };
 $("#clearDemo").onclick=()=>{ const d=D(); d.glucose=d.glucose.filter(x=>!x.demo); d.bp=d.bp.filter(x=>!x.demo);
-  d.meds=d.meds.filter(x=>!x.demo); d.demo=false; save(); renderAll(); toast(t().saved); };
+  d.meds=d.meds.filter(x=>!x.demo); d.demo=false; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(t().saved); };
 $("#unitToggle").onclick=()=>{ state.unit = state.unit==="mg" ? "mmol" : "mg"; save(); applyI18n(); renderHome(); renderTrends(); };
 $$("#gContext .chip").forEach(c=>c.onclick=()=>{ gContextSel=c.dataset.v; syncContextChips(); });
 
@@ -524,7 +783,10 @@ $("#glucoseForm").onsubmit=(e)=>{ e.preventDefault(); const L=t();
     if (rec) { rec.value=v; rec.context=gContextSel; rec.note=note; } editingId=null; }
   else D().glucose.push({id:uid(),ts:Date.now(),value:v,context:gContextSel,note});
   $("#gValue").value=""; $("#gNote").value=""; gTagSel="";
-  save(); renderAll(); toast(L.saved); switchTab("home");
+  $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.saved); switchTab("home");
   if (v<70) showLowGuidance(v);
 };
 function bpAvgPreview() {
@@ -546,7 +808,10 @@ $("#bpForm").onsubmit=(e)=>{ e.preventDefault(); const L=t();
   $("#bpError").textContent="";
   D().bp.push({id:uid(),ts:Date.now(),sys,dia,pulse:Number.isFinite(pulse)?pulse:null,session});
   ["bpSys1","bpDia1","bpSys2","bpDia2","bpPulse"].forEach(id=>$("#"+id).value=""); bpAvgPreview();
-  save(); renderAll(); toast(L.saved); switchTab("home");
+  $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.saved); switchTab("home");
 };
 $("#medForm").onsubmit=(e)=>{ e.preventDefault(); const L=t();
   const name=$("#medName").value.trim();
@@ -557,7 +822,10 @@ $("#medForm").onsubmit=(e)=>{ e.preventDefault(); const L=t();
   D().meds.push({id:uid(),name,dose:$("#medDose").value.trim(),times:times.length?times:["08:00"],
     stock:Number.isFinite(stock)?Math.round(stock):null});
   $("#medName").value="";$("#medDose").value="";$("#medTimes").value="";$("#medStock").value="";
-  save(); renderAll(); toast(L.saved);
+  $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(L.saved); scheduleReminders();
 };
 $("#quietFrom").onchange=(e)=>{ state.quietFrom=e.target.value; save(); };
 $("#quietTo").onchange=(e)=>{ state.quietTo=e.target.value; save(); };
@@ -571,7 +839,10 @@ $("#addProfile").onclick=()=>{ const name=$("#newProfile").value.trim();
   if (!name) { toast(t().profileRequired); return; }
   const id=uid(); state.profiles.push({id,name});
   state.data[id]={glucose:[],bp:[],meds:[],checks:{},habits:{},demo:false};
-  state.activeProfile=id; $("#newProfile").value=""; save(); renderAll(); };
+  state.activeProfile=id; $("#newProfile").value=""; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); };
 $$("#reportDays .chip").forEach(c=>c.onclick=()=>{ reportDaysSel=+c.dataset.v;
   $$("#reportDays .chip").forEach(x=>x.classList.toggle("sel",x===c)); updateWaLink();
   if (!$("#reportText").classList.contains("hidden")) $("#reportText").textContent=buildReport(); });
@@ -581,18 +852,24 @@ $("#csvExport").onclick=()=>{ const d=D();
   const rows=[["type","date_iso","value","context_or_pulse","note"]];
   d.glucose.forEach(x=>rows.push(["glucose_mgdl",new Date(x.ts).toISOString(),x.value,x.context,(x.note||"").replace(/,/g,";")]));
   d.bp.forEach(x=>rows.push(["bp",new Date(x.ts).toISOString(),`${x.sys}/${x.dia}`,x.pulse||"",""]));
-  download("diabetes-bp.csv", rows.map(r=>r.join(",")).join("\n"), "text/csv"); };
+  download("ittammen.csv", rows.map(r=>r.join(",")).join("\n"), "text/csv"); };
 $("#largeFont").onchange=(e)=>{ state.largeFont=e.target.checked; save(); applyI18n(); };
-$("#hideReadings").onchange=(e)=>{ state.hide=e.target.checked; save(); renderAll(); };
+$("#hideReadings").onchange=(e)=>{ state.hide=e.target.checked; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); };
 $("#savePin").onclick=()=>{ const pin=normalizeDigits($("#pinSet").value).trim();
   if (pin.length<4) { toast(t().pinWrong); return; }
   state.pin=pin; $("#pinSet").value=""; save(); toast(t().pinSetOk); };
 $("#removePin").onclick=()=>{ state.pin=""; save(); toast(t().pinRemoved); };
-$("#backupExport").onclick=()=>{ download("diabetes-bp-backup.json", JSON.stringify(state,null,2), "application/json"); toast(t().backupOk); };
+$("#backupExport").onclick=()=>{ download("ittammen-backup.json", JSON.stringify(state,null,2), "application/json"); toast(t().backupOk); };
 $("#backupImport").onchange=(e)=>{ const f=e.target.files[0]; if(!f) return;
   f.text().then(txt=>{ try { const parsed=JSON.parse(txt);
       if (!parsed.data || !parsed.profiles) throw new Error("bad");
-      state=parsed; save(); renderAll(); toast(t().restoreOk);
+      state=parsed; $("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders(); toast(t().restoreOk);
     } catch { toast(t().restoreBad); } }); };
 $("#lowClose").onclick=()=>{ $("#lowModal").classList.add("hidden"); clearInterval(lowTimerInt); };
 $("#lowStartTimer").onclick=()=>{ let remain=15*60; clearInterval(lowTimerInt);
@@ -600,10 +877,78 @@ $("#lowStartTimer").onclick=()=>{ let remain=15*60; clearInterval(lowTimerInt);
     if (remain--<=0) { clearInterval(lowTimerInt); $("#lowTimer").textContent="✓"; } };
   tick(); lowTimerInt=setInterval(tick,1000); };
 
+
+/* ---- Auth screen + account switching ---- */
+let authMode = "login";
+function showAuth(show) { $("#authOverlay").classList.toggle("hidden", !show); }
+function setAuthMode(mode) {
+  authMode = mode;
+  $("#authTabLogin").classList.toggle("active", mode === "login");
+  $("#authTabSignup").classList.toggle("active", mode === "signup");
+  $("#authNameRow").classList.toggle("hidden", mode !== "signup");
+  $("#authSubmit").textContent = mode === "signup" ? t().createAccount : t().signIn;
+  $("#authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
+  $("#authError").textContent = "";
+}
+async function enterApp(newSession, profileName, demo) {
+  session = newSession; setSession(session);
+  state = loadStateFor(session.guest ? null : session.accountId, profileName, demo);
+  save(); showAuth(false); switchTab("home"); renderAll();
+  await scheduleReminders();
+  if ((await notifPermission()) === "prompt") renderNotifStatus();
+}
+$("#authTabLogin").onclick = () => setAuthMode("login");
+$("#authTabSignup").onclick = () => setAuthMode("signup");
+$("#authLang").onchange = (e) => { state.lang = e.target.value; save(); applyI18n(); setAuthMode(authMode); };
+$("#guestBtn").onclick = async () => { await enterApp({ guest: true }); toast(t().welcomeBack(t().guest)); };
+$("#authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const L = t(), email = $("#authEmail").value.trim().toLowerCase();
+  const password = $("#authPassword").value, name = $("#authName").value.trim();
+  const err = (m) => { $("#authError").textContent = m; };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(L.authBadEmail);
+  if (password.length < 6) return err(L.authShortPass);
+  const accounts = loadAccounts(), existing = accounts.find(a => a.email === email);
+  if (authMode === "signup") {
+    if (!name) return err(L.authNameRequired);
+    if (existing) return err(L.authExists);
+    const salt = uid() + uid();
+    const acc = { id: uid(), name, email, salt, passHash: await hashPassword(password, salt), createdAt: Date.now() };
+    accounts.push(acc); saveAccounts(accounts);
+    await enterApp({ accountId: acc.id }, name, false);
+    toast(L.accountCreated);
+  } else {
+    if (!existing) return err(L.authNoAccount);
+    if ((await hashPassword(password, existing.salt)) !== existing.passHash) return err(L.authWrongPass);
+    await enterApp({ accountId: existing.id }, existing.name, false);
+    toast(L.welcomeBack(existing.name));
+  }
+};
+$("#logoutBtn").onclick = async () => {
+  await cancelAllReminders();
+  session = null; setSession(null);
+  sessionStorage.removeItem("dbp_unlocked");
+  showAuth(true); setAuthMode("login");
+};
+$("#enableNotif").onclick = async () => {
+  const perm = await requestNotifPermission();
+  if (perm === "granted") { await scheduleReminders(); toast(t().notifScheduled); }
+  else { renderNotifStatus(); toast(t().notifDenied); }
+};
+$("#testNotif").onclick = sendTestNotification;
+$("#exactAlarmBtn").onclick = async () => {
+  const ln = LN();
+  if (ln?.changeExactNotificationSetting) { try { await ln.changeExactNotificationSetting(); } catch {} }
+  setTimeout(renderNotifStatus, 800);
+};
+
 /* PIN gate */
-if (state.pin && sessionStorage.getItem("dbp_unlocked")!=="1") $("#pinOverlay").classList.remove("hidden");
+if (session && state.pin && sessionStorage.getItem("dbp_unlocked")!=="1") $("#pinOverlay").classList.remove("hidden");
 $("#pinUnlock").onclick=()=>{ if (normalizeDigits($("#pinInput").value).trim()===state.pin) {
     sessionStorage.setItem("dbp_unlocked","1"); $("#pinOverlay").classList.add("hidden"); }
   else $("#pinError").textContent=t().pinWrong; };
 
-save(); renderAll();
+$("#authLang").value = state.lang;
+save(); renderAll(); switchTab("home");
+if (!session) { showAuth(true); setAuthMode("login"); }
+else scheduleReminders();
