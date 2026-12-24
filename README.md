@@ -1,4 +1,4 @@
-# رفيق السكري والضغط — Diabetes & Blood Pressure Companion
+# اتطمن (Ittammen) — Diabetes & Blood Pressure Companion
 
 تطبيق أندرويد لمتابعة قياسات السكري وضغط الدم، مبني بـ [Capacitor](https://capacitorjs.com)
 (واجهة ويب داخل تطبيق أندرويد أصلي). بيشتغل من غير إنترنت، وبياناتك بتتحفظ على تليفونك بس.
@@ -27,8 +27,30 @@ Works fully offline; your data stays on your phone.
   Separate family profiles, hide-readings, PIN lock, large-font mode
 - تقرير دكتور ٧/٣٠/٩٠ يوم: عرض وطباعة وإرسال واتساب وتصدير CSV ونسخة احتياطية — مجانًا دايمًا
   Doctor report (7/30/90 days): view, print, WhatsApp share, CSV export, backup — always free
-- بيانات تجريبية موسومة بوضوح تقدر تمسحها وتبدأ بقياساتك
-  Clearly labeled demo data you can clear to start fresh
+- بيانات تجريبية موسومة بوضوح تقدر تمسحها وتبدأ بقياساتك (للزائر/أول تشغيل)
+  Clearly labeled demo data you can clear to start fresh (guest/first run)
+- **حسابات على الجهاز / On-device accounts**: تسجيل بالبريد الإلكتروني (Gmail) وكلمة سر
+  أو المتابعة كضيف. كل حساب بياناته منفصلة تمامًا على نفس التليفون (قياسات، أدوية، عادات،
+  ملفات عيلة)، وكلمة السر بتتحفظ مشفرة (salted SHA-256) ومش بتتبعت لأي مكان.
+  Sign up with email + password, or continue as guest. Each account's data is fully
+  partitioned on the same phone; passwords are stored as salted SHA-256 hashes and
+  never leave the device. **ملحوظة صادقة / Honest note:** ده فصل حسابات على الجهاز،
+  وتسجيل الدخول الحقيقي بحساب Google محتاج Google Cloud OAuth client وهييجي في خطوة جاية.
+  This is on-device account separation; real Sign in with Google needs a Google Cloud
+  OAuth client and is a future step.
+- **إشعارات في معادها / On-time notifications**: تذكيرات الدواء إشعارات أصلية
+  (@capacitor/local-notifications) بتتكرر يوميًا في مواعيدها حتى والتطبيق مقفول،
+  مع طلب إذن الإشعارات (أندرويد 13+) وإذن المنبه الدقيق، وزر إشعار تجريبي في شاشة الأدوية.
+  Medication reminders are native local notifications repeating daily at their exact
+  times, with Android 13+ permission handling, exact-alarm permission, and a test button.
+- **الاسم واللوجو / Name & logo**: التطبيق اسمه «اتطمن» وأيقونته جهاز قياس ضغط.
+  الأيقونات وشاشات البداية بتتولد تلقائيًا وقت البناء من `scripts/generate-icons.mjs`
+  (sharp) عن طريق `capacitor:sync:after`، فمش محتاج ترفع صور على GitHub.
+  The app is called «اتطمن» with a blood-pressure-device icon, generated at build time
+  by `scripts/generate-icons.mjs` (sharp) via the `capacitor:sync:after` hook.
+- الشريط العلوي في الشاشة الرئيسية بس، وباقي الشاشات مستقلة، مع احترام مساحات
+  أندرويد الآمنة (شريط الإشعارات فوق وشريط التنقل تحت).
+  Top bar on Home only; other screens are independent, with Android safe-area insets respected.
 
 ## تنبيه طبي / Medical disclaimer
 
@@ -81,7 +103,8 @@ www/                  واجهة التطبيق (HTML/CSS/JS من غير build) 
   styles.css
   app.js              كل المنطق واللغات الست / all logic + 6 languages
 android/              مشروع أندرويد المولّد من Capacitor / Capacitor-generated Android project
-capacitor.config.json appId: com.mobayoumy.diabetesbp
+capacitor.config.json appId: com.mobayoumy.diabetesbp · appName: اتطمن
+scripts/generate-icons.mjs  توليد الأيقونة وشاشات البداية وقت البناء / icon+splash generation
 .github/workflows/    بناء APK تلقائي / automatic APK build
 ```
 
@@ -89,5 +112,10 @@ capacitor.config.json appId: com.mobayoumy.diabetesbp
 
 - البيانات بتتحفظ محليًا في `localStorage` داخل التطبيق. اعمل نسخة احتياطية من الإعدادات قبل تغيير التليفون.
   Data is stored locally in `localStorage`. Export a backup from Settings before changing phones.
-- التذكيرات داخل التطبيق حاليًا؛ الإشعارات الحقيقية (push) والبلوتوث لأجهزة القياس خطوات جاية.
-  Reminders are in-app for now; real push notifications and Bluetooth meter support are future steps.
+- تذكيرات الدواء إشعارات محلية أصلية في مواعيدها. لو أندرويد منع المنبه الدقيق،
+  التطبيق هيطلب منك تسمح بـ«المنبهات والتذكيرات» من الإعدادات. البلوثوث لأجهزة القياس خطوة جاية.
+  Medication reminders are native local notifications at their exact times. If Android
+  blocks exact alarms, the app asks you to allow "Alarms & reminders" in Settings.
+  Bluetooth meter support is a future step.
+- الحسابات محلية على الجهاز؛ مفيش مزامنة سحابية لسه، فاعمل نسخة احتياطية قبل تغيير التليفون.
+  Accounts are local to the device; there is no cloud sync yet, so back up before changing phones.
