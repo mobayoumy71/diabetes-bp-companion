@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>رفيق السكري والضغط</title>
+<title>اتطمن</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="pinOverlay" class="overlay hidden">
   <div class="card pin-card">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.9 8.9 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.4h3C14.4 6.1 15.8 5 17.8 5c3.6 0 5.3 3.9 3.7 7C19 16.4 12 21 12 21Z" fill="currentColor" opacity=".25"/><path d="M3 12h4l2-4 3 7 2-3h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="52" height="56" rx="14" fill="#0f766e"/><path d="M44 16q10 3 10 16t-10 16l-4-5q6-3 6-11t-6-11Z" fill="#0b4f4a" opacity=".65"/><rect x="14" y="13" width="27" height="38" rx="6" fill="#fff"/><rect x="18" y="18" width="19" height="20" rx="3" fill="#ccfbf1"/><text x="27.5" y="27" font-size="8.5" font-weight="800" fill="#0f766e" text-anchor="middle" font-family="Arial">120</text><text x="27.5" y="36.5" font-size="7" font-weight="700" fill="#115e59" text-anchor="middle" font-family="Arial">80</text><polyline points="18,31 23,31 25.5,27.5 28,34 30,31 37,31" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 42.5c-1-1.8-4-2-5-.4-1 1.4.2 3.2 5 5.6 4.8-2.4 6-4.2 5-5.6-1-1.6-4-1.4-5 .4Z" fill="#e11d48"/></svg></div>
     <h2 data-i18n="pinTitle">أدخل الرقم السري</h2>
     <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
     <p id="pinError" class="error"></p>
@@ -18,10 +18,38 @@
   </div>
 </div>
 
-<header class="topbar">
+<div id="authOverlay" class="overlay auth-overlay hidden">
+  <div class="card auth-card">
+    <div class="logo big-logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="52" height="56" rx="14" fill="#0f766e"/><path d="M44 16q10 3 10 16t-10 16l-4-5q6-3 6-11t-6-11Z" fill="#0b4f4a" opacity=".65"/><rect x="14" y="13" width="27" height="38" rx="6" fill="#fff"/><rect x="18" y="18" width="19" height="20" rx="3" fill="#ccfbf1"/><text x="27.5" y="27" font-size="8.5" font-weight="800" fill="#0f766e" text-anchor="middle" font-family="Arial">120</text><text x="27.5" y="36.5" font-size="7" font-weight="700" fill="#115e59" text-anchor="middle" font-family="Arial">80</text><polyline points="18,31 23,31 25.5,27.5 28,34 30,31 37,31" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 42.5c-1-1.8-4-2-5-.4-1 1.4.2 3.2 5 5.6 4.8-2.4 6-4.2 5-5.6-1-1.6-4-1.4-5 .4Z" fill="#e11d48"/></svg></div>
+    <h2 data-i18n="appName">اتطمن</h2>
+    <p class="gentle" data-i18n="authWelcome"></p>
+    <div class="segmented">
+      <button type="button" id="authTabLogin" class="seg active" data-i18n="signIn">تسجيل الدخول</button>
+      <button type="button" id="authTabSignup" class="seg" data-i18n="createAccount">حساب جديد</button>
+    </div>
+    <form id="authForm">
+      <div id="authNameRow" class="hidden"><label data-i18n="yourName">اسمك</label>
+        <input id="authName" autocomplete="name"></div>
+      <label data-i18n="email">البريد الإلكتروني (Gmail)</label>
+      <input id="authEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com">
+      <label data-i18n="password">كلمة السر</label>
+      <input id="authPassword" type="password" autocomplete="current-password">
+      <p class="error" id="authError"></p>
+      <button class="btn primary big" type="submit" id="authSubmit" data-i18n="signIn">تسجيل الدخول</button>
+    </form>
+    <button id="guestBtn" class="btn secondary big" data-i18n="continueGuest">المتابعة كضيف</button>
+    <p class="hint" data-i18n="authNote"></p>
+    <select id="authLang" aria-label="Language">
+      <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option>
+      <option value="es">Español</option><option value="tr">Türkçe</option><option value="ur">اردو</option>
+    </select>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
   <div class="brand">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.9 8.9 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.4h3C14.4 6.1 15.8 5 17.8 5c3.6 0 5.3 3.9 3.7 7C19 16.4 12 21 12 21Z" fill="currentColor" opacity=".25"/><path d="M3 12h4l2-4 3 7 2-3h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div><h1 data-i18n="appName">رفيق السكري والضغط</h1><p id="profileLine"></p></div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="52" height="56" rx="14" fill="#0f766e"/><path d="M44 16q10 3 10 16t-10 16l-4-5q6-3 6-11t-6-11Z" fill="#0b4f4a" opacity=".65"/><rect x="14" y="13" width="27" height="38" rx="6" fill="#fff"/><rect x="18" y="18" width="19" height="20" rx="3" fill="#ccfbf1"/><text x="27.5" y="27" font-size="8.5" font-weight="800" fill="#0f766e" text-anchor="middle" font-family="Arial">120</text><text x="27.5" y="36.5" font-size="7" font-weight="700" fill="#115e59" text-anchor="middle" font-family="Arial">80</text><polyline points="18,31 23,31 25.5,27.5 28,34 30,31 37,31" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 42.5c-1-1.8-4-2-5-.4-1 1.4.2 3.2 5 5.6 4.8-2.4 6-4.2 5-5.6-1-1.6-4-1.4-5 .4Z" fill="#e11d48"/></svg></div>
+    <div><h1 data-i18n="appName">اتطمن</h1><p id="profileLine"></p></div>
   </div>
   <select id="langSelect" aria-label="Language">
     <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option>
@@ -53,6 +81,7 @@
 
   <!-- LOG -->
   <section id="tab-log" class="tab">
+    <div class="screen-head"><h2 data-i18n="navLog"></h2></div>
     <div class="segmented">
       <button id="segGlucose" class="seg active" data-i18n="glucose">السكر</button>
       <button id="segBp" class="seg" data-i18n="bp">الضغط</button>
@@ -97,6 +126,7 @@
 
   <!-- TRENDS -->
   <section id="tab-trends" class="tab">
+    <div class="screen-head"><h2 data-i18n="navTrends"></h2></div>
     <div class="card"><h3 data-i18n="glucoseTrend">اتجاه السكر</h3><div id="glucoseChart"></div></div>
     <div class="card"><h3 data-i18n="bpTrend">اتجاه الضغط</h3><div id="bpChart"></div></div>
     <div class="card"><h3 data-i18n="history">السجل</h3><div id="history"></div></div>
@@ -104,6 +134,7 @@
 
   <!-- MEDS -->
   <section id="tab-meds" class="tab">
+    <div class="screen-head"><h2 data-i18n="navMeds"></h2></div>
     <div class="card"><h3 data-i18n="myMeds">أدويتي</h3><div id="medList"></div></div>
     <form id="medForm" class="card">
       <h3 data-i18n="addMed">ضيف دواء</h3>
@@ -116,6 +147,15 @@
       <button class="btn primary big" type="submit" data-i18n="add">إضافة</button>
       <p class="error" id="medError"></p>
     </form>
+    <div class="card"><h3 data-i18n="notifications">الإشعارات</h3>
+      <p class="hint" data-i18n="notifExplain"></p>
+      <p id="notifStatus" class="gentle"></p>
+      <div class="row wrap">
+        <button id="enableNotif" class="btn primary" data-i18n="enableNotif">تفعيل الإشعارات</button>
+        <button id="testNotif" class="btn secondary" data-i18n="testNotif">إشعار تجريبي</button>
+        <button id="exactAlarmBtn" class="btn chip hidden" data-i18n="exactAlarm">السماح بالتنبيه في المعاد بالظبط</button>
+      </div>
+    </div>
     <div class="card">
       <h3 data-i18n="quietHours">أوقات الهدوء</h3>
       <div class="bp-grid">
@@ -128,6 +168,15 @@
 
   <!-- MORE -->
   <section id="tab-more" class="tab">
+    <div class="screen-head"><h2 data-i18n="navMore"></h2></div>
+    <div class="card"><h3 data-i18n="account">الحساب</h3>
+      <p class="gentle" id="accountLine"></p>
+      <p class="hint" data-i18n="authNote"></p>
+      <div class="row wrap">
+        <button id="logoutBtn" class="btn secondary" data-i18n="logout">تسجيل الخروج / تبديل الحساب</button>
+      </div>
+    </div>
+
     <div class="card"><h3 data-i18n="habits">عادات النهاردة</h3>
       <div class="habit"><span data-i18n="water">كوبايات مية</span>
         <div class="stepper"><button id="waterMinus" class="btn chip">−</button><strong id="waterVal">0</strong><button id="waterPlus" class="btn chip">+</button></div></div>
