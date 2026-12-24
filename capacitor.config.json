@@ -1,5 +1,14 @@
 {
   "appId": "com.mobayoumy.diabetesbp",
-  "appName": "رفيق السكري والضغط",
-  "webDir": "www"
+  "appName": "اتطمن",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
 }
