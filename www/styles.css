@@ -85,3 +85,16 @@ padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-ins
 svg.chart{width:100%;height:auto}
 @media(max-width:480px){.bp-grid{grid-template-columns:1fr 1fr}.big-num{font-size:2.1rem}}
 @media print{body{padding:0;background:#fff;height:auto;overflow:visible}main{overflow:visible}.topbar,.bottomnav,.banner,.disclaimer{display:none!important}main>*{display:none!important}#tab-more{display:block!important}#tab-more .card{display:none!important}#tab-more .card:has(#reportText){display:block!important;border:none;box-shadow:none}#reportText{display:block!important;max-height:none;border:none}}
+.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0f766e,#134e4a);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));transition:opacity .35s}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-logo{width:128px;height:128px;margin:0 auto 14px;animation:splashPulse 1.6s ease-in-out infinite}
+.splash h1{font-size:2.6rem;margin:0}
+.splash p{font-size:1.25rem;line-height:1.8;margin:10px 0 0}
+.splash-sub{opacity:.85;font-size:1rem!important}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.lang-grid button{padding:20px 10px;font:inherit;font-size:1.15rem;font-weight:700;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;color:var(--ink);min-height:64px}
+.lang-grid button:active{background:var(--soft)}
+.period-chips{margin-bottom:16px}
+.period-chips .chip{flex:1}
+@media print{@page{size:A4;margin:14mm}.splash{display:none!important}}
