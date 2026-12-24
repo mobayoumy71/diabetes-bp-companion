@@ -1,6 +1,6 @@
 {
   "name": "diabetes-bp-companion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "اتطمن (Ittammen) — Diabetes & Blood Pressure Companion (Capacitor Android app)",
   "private": true,
   "scripts": {
@@ -12,7 +12,9 @@
   "dependencies": {
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
-    "@capacitor/local-notifications": "^7.0.7"
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/share": "^7.0.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
